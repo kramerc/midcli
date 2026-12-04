@@ -31,7 +31,9 @@ repository signature using a key scoped to this repository with <code>Signed-By<
 <h2>Build and updates</h2>
 <p><a href="https://github.com/kramerc/midcli/actions/workflows/debian13.yml">GitHub Actions</a>
 builds, tests, signs and publishes changes to the fork's master branch. Older
-packages remain available. The API client revision is pinned in the build script.</p>
+packages remain available. A separate upstream tracking workflow checks
+<code>truenas/midcli</code> every six hours and starts a new build when needed.
+The API client revision is pinned in the build script.</p>
 <p><a href="https://github.com/kramerc/midcli">Source and documentation</a> ·
 <a href="https://github.com/truenas/midcli">Upstream midcli</a></p>
 <p>Command startup and unit tests are checked automatically. Compatibility with a
