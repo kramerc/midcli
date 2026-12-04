@@ -29,9 +29,21 @@ Future updates install with `sudo apt upgrade`.
 The **Debian 13 APT repository** GitHub Actions workflow builds and tests pushes to
 `master`, then signs and deploys the repository to GitHub Pages. It can also be
 started manually from Actions. Pull requests build and test without publishing
-or accessing the signing key. Merge upstream changes into this fork's `master`
-to publish updated midcli packages; the API client is updated by changing its
-pinned commit and version in `packaging/build-debian13.sh`.
+or accessing the signing key.
+
+The **Track upstream midcli** workflow checks `truenas/midcli`'s `master` branch
+every six hours (00:17, 06:17, 12:17 and 18:17 UTC), and can also be run manually.
+It merges new upstream commits into this fork, preserving the fork's workflow
+definitions, then explicitly starts the Debian build and publishing pipeline.
+Unchanged revisions with a successful or running build are skipped. Failed or
+missing builds are retried at the next check. Merge conflicts stop the sync;
+failed builds or installation checks stop publication, leaving the live repository
+unchanged. Review failures in the repository's Actions tab.
+
+GitHub can delay scheduled runs and disables schedules in public repositories
+after 60 days without repository activity; re-enable the workflow in Actions if
+that happens. The API client remains pinned: update its commit and version in
+`packaging/build-debian13.sh` when a new client is needed.
 
 Package versions include the source commit timestamp and hash so new commits
 upgrade correctly. The `apt-repository` branch retains published packages and

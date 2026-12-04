@@ -1,0 +1,46 @@
+name: Track upstream midcli
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: upstream-midcli-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'kramerc/midcli' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: master
+          fetch-depth: 0
+      - name: Configure merge identity
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+      - name: Merge upstream source changes
+        id: sync
+        run: bash packaging/sync-upstream.sh
+      - name: Build and publish any revision without a successful build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SYNC_SHA: ${{ steps.sync.outputs.sha }}
+        run: |
+          # GITHUB_TOKEN pushes do not trigger push workflows. Dispatch explicitly.
+          existing=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow debian13.yml \
+            --branch master --commit "$SYNC_SHA" --limit 30 --json status,conclusion \
+            --jq '[.[] | select(.status != "completed" or .conclusion == "success")] | length')
+          if [ "$existing" -gt 0 ]; then
+            echo 'This revision is already built or has a build in progress.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            gh workflow run debian13.yml --repo "$GITHUB_REPOSITORY" --ref master
+            echo 'Dispatched the Debian 13 build, test, signing and Pages publishing pipeline.' >> "$GITHUB_STEP_SUMMARY"
+          fi

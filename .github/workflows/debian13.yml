@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Verify upstream synchronization behavior
+        run: bash packaging/tests/test-sync-upstream.sh
       - name: Build and test on Debian 13
         run: docker run --rm -v "$PWD:/src" debian:13-slim sh /src/packaging/build-debian13.sh
       - name: Install in a clean Debian 13 container
