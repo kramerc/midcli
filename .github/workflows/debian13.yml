@@ -1,0 +1,20 @@
+name: Debian 13 packages
+on:
+  push:
+    branches: [master, 'codex/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  packages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test on Debian 13
+        run: docker run --rm -v "$PWD:/src" debian:13-slim sh /src/packaging/build-debian13.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: midcli-debian13
+          path: dist/
+          if-no-files-found: error

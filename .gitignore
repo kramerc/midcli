@@ -9,3 +9,4 @@ midcli/parsetab.py
 build/
 dist/
 venv/
+build-debian13.log

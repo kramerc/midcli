@@ -1,3 +1,9 @@
+midcli (0.0+git20261130.dd02941-1~deb13u1) trixie; urgency=medium
+
+  * Build for Debian 13 with python3-prettytable and debhelper 13.
+
+ -- Debian Package Builder <noreply@localhost>  Fri, 04 Dec 2026 10:40:00 -0800
+
 midcli (0.0+git20200429-1~truenas+1) bullseye-truenas-unstable; urgency=medium
 
   * Initial release (Closes: #nnnn)
