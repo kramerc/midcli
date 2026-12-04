@@ -1,16 +1,24 @@
-name: Debian 13 packages
+name: Debian 13 APT repository
 on:
   push:
-    branches: [master, 'codex/**']
+    branches: [master]
   pull_request:
+    branches: [master]
   workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: debian13-${{ github.event_name == 'pull_request' && github.ref || 'publish' }}
+  cancel-in-progress: false
+
 jobs:
-  packages:
+  build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Build and test on Debian 13
         run: docker run --rm -v "$PWD:/src" debian:13-slim sh /src/packaging/build-debian13.sh
       - name: Install in a clean Debian 13 container
@@ -23,8 +31,63 @@ jobs:
             midclt --help
             python3 -c "import midcli.__main__, truenas_api_client"
           '
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: midcli-debian13
           path: dist/
           if-no-files-found: error
+
+  publish:
+    if: github.repository == 'kramerc/midcli' && github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: midcli-debian13
+          path: dist
+      - name: Restore published repository
+        run: |
+          git fetch origin apt-repository
+          git worktree add site origin/apt-repository
+      - name: Install repository tools
+        run: sudo apt-get update && sudo apt-get install -y apt-utils gnupg
+      - name: Sign repository metadata
+        env:
+          APT_SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}
+        run: |
+          export GNUPGHOME=$(mktemp -d)
+          trap 'gpgconf --kill gpg-agent; rm -rf "$GNUPGHOME"' EXIT
+          chmod 700 "$GNUPGHOME"
+          printf '%s' "$APT_SIGNING_KEY" | gpg --batch --import
+          unset APT_SIGNING_KEY
+          sh packaging/publish-apt.sh "$PWD/dist" "$PWD/site"
+      - name: Verify signed repository and installation
+        run: |
+          docker run --rm -v "$PWD/site:/repository:ro" -v "$PWD/packaging:/checks:ro" \
+            debian:13-slim sh /checks/test-apt.sh file:/repository
+      - name: Preserve package history
+        run: |
+          git -C site config user.name github-actions[bot]
+          git -C site config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git -C site add .
+          if ! git -C site diff --cached --quiet; then
+            git -C site commit -m "Publish Debian 13 packages from ${GITHUB_SHA}"
+            git -C site push origin HEAD:apt-repository
+          fi
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: site
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
