@@ -17,6 +17,7 @@ sudo apt install python3-midcli
 ```
 
 Signing key fingerprint: `2E45064FE0C5CD9E88BA13197BD7B82F9858F004`.
+Signing identity: `midcli APT archive <114056+kramerc@users.noreply.github.com>`.
 The key expires on December 3, 2028. Compare it with
 `gpg --show-keys --with-fingerprint /etc/apt/keyrings/midcli.asc`.
 APT trusts this key only for this repository through `Signed-By`.
