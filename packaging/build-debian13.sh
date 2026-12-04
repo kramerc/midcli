@@ -6,7 +6,7 @@ apt-get update
 apt-get install -y --no-install-recommends build-essential debhelper dh-python \
   pybuild-plugin-pyproject python3-all python3-setuptools python3-wheel \
   python3-argparse-manpage python3-websocket python3-click python3-prompt-toolkit \
-  python3-prettytable python3-pyparsing python3-yaml python3-pytest git ca-certificates
+  python3-prettytable python3-pyparsing python3-requests python3-yaml python3-pytest git ca-certificates
 mkdir -p /build /src/dist
 git clone https://github.com/truenas/api_client.git /build/api_client
 git -C /build/api_client checkout --detach 1a41d6656542b69ad1be4047e587f2b3e1fd3928

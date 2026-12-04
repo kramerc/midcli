@@ -13,6 +13,16 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build and test on Debian 13
         run: docker run --rm -v "$PWD:/src" debian:13-slim sh /src/packaging/build-debian13.sh
+      - name: Install in a clean Debian 13 container
+        run: |
+          docker run --rm -v "$PWD/dist:/packages:ro" debian:13-slim sh -ec '
+            apt-get update
+            apt-get install -y /packages/*.deb
+            cd /tmp
+            cli --help
+            midclt --help
+            python3 -c "import midcli.__main__, truenas_api_client"
+          '
       - uses: actions/upload-artifact@v4
         with:
           name: midcli-debian13
