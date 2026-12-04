@@ -70,6 +70,8 @@ jobs:
           chmod 700 "$GNUPGHOME"
           printf '%s' "$APT_SIGNING_KEY" | gpg --batch --import
           unset APT_SIGNING_KEY
+          # Merge current public identities/revocations into the private keyring.
+          gpg --batch --import packaging/apt-key.asc
           sh packaging/publish-apt.sh "$PWD/dist" "$PWD/site"
       - name: Verify signed repository and installation
         run: |
