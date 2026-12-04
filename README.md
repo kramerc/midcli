@@ -16,11 +16,14 @@ sudo apt update
 sudo apt install python3-midcli
 ```
 
-Signing key fingerprint: `2E45064FE0C5CD9E88BA13197BD7B82F9858F004`.
-Signing identity: `midcli APT archive <114056+kramerc@users.noreply.github.com>`.
-The key expires on December 3, 2028. Compare it with
+- Fingerprint: `2E45064FE0C5CD9E88BA13197BD7B82F9858F004`
+- Identity: `midcli APT archive <114056+kramerc@users.noreply.github.com>`
+- Expires: December 3, 2028
+
+Check the fingerprint with
 `gpg --show-keys --with-fingerprint /etc/apt/keyrings/midcli.asc`.
 APT trusts this key only for this repository through `Signed-By`.
+
 Future updates install with `sudo apt upgrade`.
 
 The **Debian 13 APT repository** GitHub Actions workflow builds and tests pushes to
