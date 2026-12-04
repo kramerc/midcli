@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>midcli APT repository — Debian 13</title>
+<style>
+body { max-width: 850px; margin: 3rem auto; padding: 0 1.2rem; font: 17px/1.6 system-ui, sans-serif; color: #203040; }
+pre { background: #f1f4f7; padding: 1rem; overflow-x: auto; border-radius: 8px; }
+a { color: #075aa8; }
+</style>
+<h1>midcli for Debian 13</h1>
+<p>A signed, unofficial APT repository for the TrueNAS command line interface and
+its API client. Packages are built and tested on Debian 13 (Trixie).</p>
+<h2>Install</h2>
+<p>Download the public key and source configuration, then install with APT:</p>
+<pre><code>sudo apt update
+sudo apt install ca-certificates curl
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://kramerc.github.io/midcli/midcli-archive-keyring.asc | sudo tee /etc/apt/keyrings/midcli.asc &gt; /dev/null
+sudo chmod 0644 /etc/apt/keyrings/midcli.asc
+curl -fsSL https://kramerc.github.io/midcli/midcli.sources | sudo tee /etc/apt/sources.list.d/midcli.sources &gt; /dev/null
+sudo apt update
+sudo apt install python3-midcli
+cli --help</code></pre>
+<p>Future versions arrive through <code>sudo apt upgrade</code>. APT verifies the
+repository signature using a key scoped to this repository with <code>Signed-By</code>.</p>
+<h2>Signing key</h2>
+<p><a href="midcli-archive-keyring.asc">Download public key</a> ·
+<a href="https://github.com/kramerc/midcli/blob/master/packaging/apt-key.fingerprint">Check fingerprint in source</a> ·
+<a href="dists/trixie/InRelease">Signed metadata</a></p>
+<h2>Build and updates</h2>
+<p><a href="https://github.com/kramerc/midcli/actions/workflows/debian13.yml">GitHub Actions</a>
+builds, tests, signs and publishes changes to the fork's master branch. Older
+packages remain available. The API client revision is pinned in the build script.</p>
+<p><a href="https://github.com/kramerc/midcli">Source and documentation</a> ·
+<a href="https://github.com/truenas/midcli">Upstream midcli</a></p>
+<p>Command startup and unit tests are checked automatically. Compatibility with a
+particular TrueNAS server depends on its API; live NAS operations are not tested.</p>
+</html>

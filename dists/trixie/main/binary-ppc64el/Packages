@@ -1,0 +1,38 @@
+Package: python3-midcli
+Architecture: all
+Version: 0.0+git20261204105135.5095eab05b68-1~deb13u1
+Priority: optional
+Section: admin
+Source: midcli
+Maintainer: William Grzybowski <william@grzy.org>
+Installed-Size: 268
+Depends: python3:any, python3, python3-click, python3-prompt-toolkit, python3-prettytable, python3-pyparsing (>= 3.0.0b2), python3-requests, python3-setuptools, python3-truenas-api-client, python3-yaml
+Filename: pool/main/m/midcli/python3-midcli_0.0+git20261204105135.5095eab05b68-1~deb13u1_all.deb
+Size: 40252
+MD5sum: bc5f3a8a6fedf8e1f68b6b19e7bbb3bf
+SHA1: 66c20c773243d5a31b45450b1f17af5262e1ee15
+SHA256: 7aa9f3c17054395e913dcd92c4a4f725cc24f9694136fc3086a6bab0e7ca5f5d
+SHA512: 13b20ffd3f902d818def53405ab4e1bba4a14244b2f2c686688d7a6993e79c52176a31303464bafc80f812504a68a0936d2f0d437dd6a55acee60465614c5350
+Homepage: https://github.com/truenas/midcli
+Description: TrueNAS Command Line Interface
+ TrueNAS Command Line Interface
+
+Package: python3-truenas-api-client
+Architecture: all
+Version: 28.0.0~dev0+git20261204.1a41d66-1~deb13u1+git20261204105135.5095eab05b68
+Priority: optional
+Section: contrib/python
+Source: truenas-api-client
+Maintainer: iX Engineering <dev@ixsystems.net>
+Installed-Size: 239
+Depends: python3-websocket (>= 1.3.2), python3:any
+Filename: pool/main/m/midcli/python3-truenas-api-client_28.0.0~dev0+git20261204.1a41d66-1~deb13u1+git20261204105135.5095eab05b68_all.deb
+Size: 45208
+MD5sum: 9683f2320f338c357e0ef88a408f5bb3
+SHA1: e8588c216adba43368b58f6710f0cdf412e64a2e
+SHA256: de46861b601d0d2251bb9148f98d9896bf9de9a38a9ab50508b1bde7beeabb70
+SHA512: 85443c3f2657e9e59a73cb431f11388acba04cf021a436e7f4ad13b6d181b93ff233278acefaf10c035775f56bc1e2ecf294af736dc2956debe3777673e1663f
+Homepage: https://github.com/truenas/api_client
+Description: TrueNAS API client
+ This package provides TrueNAS API client.
+

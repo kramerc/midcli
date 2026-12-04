@@ -1,0 +1,5 @@
+Types: deb
+URIs: https://kramerc.github.io/midcli/
+Suites: trixie
+Components: main
+Signed-By: /etc/apt/keyrings/midcli.asc
