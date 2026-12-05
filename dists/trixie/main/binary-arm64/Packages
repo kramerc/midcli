@@ -55,6 +55,25 @@ Homepage: https://github.com/truenas/midcli
 Description: TrueNAS Command Line Interface
  TrueNAS Command Line Interface
 
+Package: python3-midcli
+Architecture: all
+Version: 0.0+git20261204224253.63386eefafa4-1~deb13u1
+Priority: optional
+Section: admin
+Source: midcli
+Maintainer: William Grzybowski <william@grzy.org>
+Installed-Size: 263
+Depends: python3:any, python3, python3-prompt-toolkit, python3-pyparsing (>= 3.0.0b2), python3-requests, python3-setuptools, python3-truenas-api-client, python3-yaml
+Filename: pool/main/m/midcli/python3-midcli_0.0+git20261204224253.63386eefafa4-1~deb13u1_all.deb
+Size: 40016
+MD5sum: 7fd545a047a611a99c275e646e59cd3b
+SHA1: e41df2392f81c3001e07c01a32a4ae8d933318c8
+SHA256: 83335773895c9796ca03f50659d59e7f8d637c545c46e6fbeec77be5b7d80e1f
+SHA512: 347140f3802183e7d77e23a9f402d0a5eb009a192bf31e09afb1c4d7ec2d87e9459c8ef37a43776dcf818716b9383931330c826fe8a64fd3189ad3f28225da72
+Homepage: https://github.com/truenas/midcli
+Description: TrueNAS Command Line Interface
+ TrueNAS Command Line Interface
+
 Package: python3-truenas-api-client
 Architecture: all
 Version: 28.0.0~dev0+git20261204.1a41d66-1~deb13u1+git20261204105135.5095eab05b68
@@ -108,6 +127,25 @@ MD5sum: d81e7176ce73404206dda9349ee6c760
 SHA1: 768ae4d934c3959445abef45b8ea874e542d12e0
 SHA256: d1be867faafdc6bb318a5a109d6879414e3ddf5435676dd19f9b5921f0592a94
 SHA512: 776a050eb813c64e3b613ba732625530ae15164d4975930bcd6b7051a80d70c9452e95dbef0c63ad31f59cff58358b4d607f41e9bda7eddb7f5afcd414440dfc
+Homepage: https://github.com/truenas/api_client
+Description: TrueNAS API client
+ This package provides TrueNAS API client.
+
+Package: python3-truenas-api-client
+Architecture: all
+Version: 28.0.0~dev0+git20261204.1a41d66-1~deb13u1+git20261204224253.63386eefafa4
+Priority: optional
+Section: contrib/python
+Source: truenas-api-client
+Maintainer: iX Engineering <dev@ixsystems.net>
+Installed-Size: 239
+Depends: python3-websocket (>= 1.3.2), python3:any
+Filename: pool/main/m/midcli/python3-truenas-api-client_28.0.0~dev0+git20261204.1a41d66-1~deb13u1+git20261204224253.63386eefafa4_all.deb
+Size: 45188
+MD5sum: 3ae800bbe904a4e1efe9fd9446cc9702
+SHA1: 1b7c1a52db40ac9837e8ccee84488270313fce76
+SHA256: d6a9ce1d3ef3f5528572ff2b5a3919a40d800fa8601bee4547e482253b0a24db
+SHA512: 44035c3abb38bf4eb8e71a6973f251af7bc47e7bc881d945a112dbb12bfca62fe537972cc1e161327ad4bd1f74e3af97c791aeaad501e30a7d0a871000726188
 Homepage: https://github.com/truenas/api_client
 Description: TrueNAS API client
  This package provides TrueNAS API client.
