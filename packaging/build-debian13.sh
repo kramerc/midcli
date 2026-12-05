@@ -5,8 +5,8 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install -y --no-install-recommends build-essential debhelper dh-python \
   pybuild-plugin-pyproject python3-all python3-setuptools python3-wheel \
-  python3-argparse-manpage python3-websocket python3-click python3-prompt-toolkit \
-  python3-prettytable python3-pyparsing python3-requests python3-yaml python3-pytest git ca-certificates
+  python3-argparse-manpage python3-websocket python3-prompt-toolkit \
+  python3-pyparsing python3-requests python3-yaml python3-pytest git ca-certificates
 git config --global --add safe.directory /src
 build_stamp=$(git -C /src show -s --format=%cd --date=format:%Y%m%d%H%M%S HEAD)
 build_commit=$(git -C /src rev-parse --short=12 HEAD)
